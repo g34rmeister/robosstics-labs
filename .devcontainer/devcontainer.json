@@ -10,17 +10,18 @@
 	"hostRequirements": { "cpus": 2 },
 
 	"forwardPorts": [6080],
-	"portsAttributes": { "6080": { "label": "Desktop", "onAutoForward": "openBrowserOnce" } },
+	"portsAttributes": { "6080": { "label": "Desktop", "onAutoForward": "openPreview" } },
 	"otherPortsAttributes": { "onAutoForward": "silent" },
 
 	"postCreateCommand": "bash .devcontainer/prepare-labs",
-	"postStartCommand": "start-desktop",
+	"postAttachCommand": "open-lab",
 
 	"customizations": {
 		"codespaces": { "openFiles": ["4-4-turtlesim/README.md"] },
 		"vscode": {
 			"settings": {
 				"workbench.editorAssociations": { "*.md": "vscode.markdown.preview.editor" },
+				"workbench.startupEditor": "readme",
 				"files.exclude": { "**/ros2_ws/build": true, "**/ros2_ws/log": true }
 			}
 		}

@@ -4,7 +4,7 @@ Labs for [robOSStics](https://g34rmeister.github.io/robotics.html), a free cours
 
 | Lab | What you do | Lesson |
 |---|---|---|
-| [4.4 Turtlesim](4-4-turtlesim) | Drive a simulated robot, then write two ROS 2 programs in Python | [4.4](https://g34rmeister.github.io/robotics-4-4.html) |
+| [4.4 Turtlesim](4-4-turtlesim/README.md) | Drive a simulated robot, then write two ROS 2 programs in Python | [4.4](https://g34rmeister.github.io/robotics-4-4.html) |
 
 This is a trial with one lab. More may follow.
 

@@ -13,13 +13,15 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 # A normal user who may use sudo, as on a computer of your own. ROS 2 is loaded in every new terminal (lesson 4.3).
+# The first terminal after each start says where the steps and the desktop are.
 RUN (id ubuntu >/dev/null 2>&1 || useradd --create-home --shell /bin/bash --uid 1000 ubuntu) \
  && echo 'ubuntu ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/ubuntu \
- && echo 'source /opt/ros/lyrical/setup.bash' >> /home/ubuntu/.bashrc
+ && echo 'source /opt/ros/lyrical/setup.bash' >> /home/ubuntu/.bashrc \
+ && echo 'if [ -t 1 ] && mkdir "/tmp/lab-shown-$(cat /proc/sys/kernel/random/boot_id)" 2>/dev/null; then lab; fi' >> /home/ubuntu/.bashrc
 
 # The page on port 6080: straight to the desktop, scaled to the window
 RUN mkdir -p /opt/desktop && cp -rL /usr/share/novnc/. /opt/desktop/
 COPY desktop/index.html desktop/background.png /opt/desktop/
 COPY desktop/menu.xml /etc/xdg/openbox/menu.xml
-COPY desktop/start-desktop /usr/local/bin/start-desktop
-RUN chmod 755 /usr/local/bin/start-desktop
+COPY desktop/start-desktop desktop/open-lab desktop/lab /usr/local/bin/
+RUN chmod 755 /usr/local/bin/start-desktop /usr/local/bin/open-lab /usr/local/bin/lab

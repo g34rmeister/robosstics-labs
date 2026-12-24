@@ -7,7 +7,7 @@ This lab goes with [lesson 4.4 of robOSStics](https://g34rmeister.github.io/robo
 ROS 2, turtlesim and the build tool are installed already, so you can skip lesson 4.3.
 
 - **Terminal:** below this text. The **+** at its top right opens another one, and ROS 2 is loaded in each.
-- **Desktop:** the turtle's window opens there, not here. Open it from the **Ports** tab beside the terminal: point at **Desktop** and click the globe. It may also have opened by itself in a new tab.
+- **Desktop:** the turtle's window opens there, not here. It opens in a tab beside this one. If it does not, type `lab` in the terminal and open the link to the desktop.
 
 ## Steps
 
@@ -39,6 +39,6 @@ You need ROS 2 Lyrical (lesson 4.3). Run `python3 check.py` in this folder inste
 
 ## When something does not work
 
-- **The desktop page is gray or does not answer:** run `start-desktop` in a terminal, then reload the page.
+- **The desktop page is gray or does not answer:** run `start-desktop` in a terminal, then reload the page. Some browsers block it in the editor; the link from `lab` opens it in a tab of its own.
 - **`ros2: command not found`:** open a new terminal.
 - **Stop when you are done:** at [github.com/codespaces](https://github.com/codespaces), so that it uses none of your free hours. It also stops by itself after 30 minutes without you. You can go on there later; GitHub deletes it after 30 days without use.

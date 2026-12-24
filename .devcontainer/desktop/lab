@@ -1,0 +1,17 @@
+#!/bin/bash
+# "lab": says where the steps, the desktop and the lesson are. The first terminal shows it by itself (see the Dockerfile).
+if [ -n "$CODESPACE_NAME" ]; then
+	desktop="https://$CODESPACE_NAME-6080.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
+else
+	desktop="http://localhost:6080"
+fi
+b=$'\e[1m' n=$'\e[0m'
+cat <<END
+
+${b}robOSStics lab 4.4: turtlesim${n}
+  ${b}Steps${n}     4-4-turtlesim/README.md  (in the file list on the left)
+  ${b}Desktop${n}   $desktop  (the turtle's window opens there)
+  ${b}Lesson${n}    https://g34rmeister.github.io/robotics-4-4.html
+Hold Ctrl (on a Mac: Cmd) and click a line to open it. Type ${b}lab${n} to see this again.
+
+END
