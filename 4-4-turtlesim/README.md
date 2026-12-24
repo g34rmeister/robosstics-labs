@@ -41,4 +41,4 @@ You need ROS 2 Lyrical (lesson 4.3). Run `python3 check.py` in this folder inste
 
 - **The desktop page is gray or does not answer:** run `start-desktop` in a terminal, then reload the page.
 - **`ros2: command not found`:** open a new terminal.
-- **Stop when you are done:** at [github.com/codespaces](https://github.com/codespaces), so that it uses none of your free hours. It also stops by itself after 30 minutes without you, and your files stay.
+- **Stop when you are done:** at [github.com/codespaces](https://github.com/codespaces), so that it uses none of your free hours. It also stops by itself after 30 minutes without you. You can go on there later; GitHub deletes it after 30 days without use.

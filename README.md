@@ -16,7 +16,7 @@ You get a small Linux computer with ROS 2 at GitHub, with an editor, terminals a
 
 - **The first start takes about three minutes,** because the computer is put together for you. After that it takes about one.
 - **It is free for 60 hours a month** ([GitHub's rules](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces)). Without a payment method in your account, it stops after that instead of costing money.
-- **Stop it when you are done,** at [github.com/codespaces](https://github.com/codespaces). Your files stay.
+- **Stop it when you are done,** at [github.com/codespaces](https://github.com/codespaces). You can go on there later. GitHub [deletes it](https://docs.github.com/en/codespaces/setting-your-user-preferences/configuring-automatic-deletion-of-your-codespaces) after 30 days without use, so download what you want to keep.
 
 ## On your own computer
 
