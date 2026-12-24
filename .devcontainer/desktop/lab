@@ -9,9 +9,10 @@ b=$'\e[1m' n=$'\e[0m'
 cat <<END
 
 ${b}robOSStics lab 4.4: turtlesim${n}
-  ${b}Steps${n}     4-4-turtlesim/README.md  (in the file list on the left)
-  ${b}Desktop${n}   $desktop  (the turtle's window opens there)
+  ${b}Steps${n}     4-4-turtlesim/README.md
+  ${b}Desktop${n}   $desktop
   ${b}Lesson${n}    https://g34rmeister.github.io/robotics-4-4.html
-Hold Ctrl (on a Mac: Cmd) and click a line to open it. Type ${b}lab${n} to see this again.
+The turtle's window opens on the desktop. To open one of these, hold Ctrl
+(on a Mac: Cmd) and click it. Type ${b}lab${n} to see this again.
 
 END

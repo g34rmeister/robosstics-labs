@@ -20,7 +20,7 @@ feh --no-fehbg --bg-fill /opt/desktop/background.png >"$logs/desktop-background.
 pgrep -f 'websockify.*6080' >/dev/null || in_background page websockify --web /opt/desktop 6080 localhost:5901
 
 for _ in $(seq 50); do
-	(exec 3<>/dev/tcp/127.0.0.1/6080) 2>/dev/null && { echo "The desktop is ready. Open it from the Ports tab: port 6080, Desktop."; exit 0; }
+	(exec 3<>/dev/tcp/127.0.0.1/6080) 2>/dev/null && { echo "The desktop is ready. Type \"lab\" for the link to it."; exit 0; }
 	sleep 0.2
 done
 echo "The desktop did not start. The files $logs/desktop-*.log say why." >&2
