@@ -6,11 +6,19 @@ import urllib.request
 SITE = 'https://raw.githubusercontent.com/g34rmeister/g34rmeister.github.io/main/'
 
 
-def blocks(lesson):
+def page(lesson):
     with urllib.request.urlopen(f'{SITE}robotics-{lesson}.html', timeout=60) as answer:
-        page = answer.read().decode('utf-8')
-    found = re.findall(r'<pre class="article-code"[^>]*><code[^>]*>(.*?)</code></pre>', page, re.S)
+        return answer.read().decode('utf-8')
+
+
+def blocks(lesson):
+    found = re.findall(r'<pre class="article-code"[^>]*><code[^>]*>(.*?)</code></pre>', page(lesson), re.S)
     return [html.unescape(re.sub(r'<[^>]+>', '', block)).strip('\n') + '\n' for block in found]
+
+
+def programs(lesson):
+    """What the lesson starts with "ros2 run", in its code blocks and in its text: {(package, program)}"""
+    return set(re.findall(r'ros2 run (\w+) (\w+)', html.unescape(re.sub(r'<[^>]+>', '', page(lesson)))))
 
 
 def block_with(lesson, text):

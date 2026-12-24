@@ -22,7 +22,11 @@ ROS 2, turtlesim and the build tool are installed already, so you can skip lesso
 3. **Look behind the window:** list nodes and topics, watch the messages, and send one yourself. ([Section 03](https://g34rmeister.github.io/robotics-4-4.html#section-3))
 4. **Add a second turtle** and drive it. ([Sections 04](https://g34rmeister.github.io/robotics-4-4.html#section-4) and [05](https://g34rmeister.github.io/robotics-4-4.html#section-5))
 5. **Write your package** with two programs, build it and run it. ([Sections 06](https://g34rmeister.github.io/robotics-4-4.html#section-6) to [10](https://g34rmeister.github.io/robotics-4-4.html#section-10)) Your workspace `~/ros2_ws` is the folder `4-4-turtlesim/ros2_ws` in the file list on the left. The programs are in the folder [`code`](code) too, if you would rather copy than type.
-6. **Check your work:**
+6. **See your own graph,** while turtlesim and both programs run. Press the refresh button at the top left of the window.
+   ```bash
+   ros2 run rqt_graph rqt_graph
+   ```
+7. **Check your work:**
    ```bash
    cd ~/ros2_ws
    python3 check.py

@@ -15,7 +15,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-from lesson import block_with
+from lesson import block_with, programs
 
 ROOT = Path(__file__).resolve().parent.parent
 LAB, SPACE = ROOT / '4-4-turtlesim', Path('~/ros2_ws').expanduser()
@@ -81,6 +81,11 @@ with_mistake('draw_circle.py', 'self.create_timer(0.5,', 'self.create_timer(2.5,
 with_mistake('pose_subscriber.py', "'/turtle1/pose'", "'/turtle1/position'", 'pose_subscriber does not print where the turtle is')
 with_mistake('pose_subscriber.py', 'msg.theta:.2f', 'msg.angle:.2f', "Its last line: AttributeError: 'Pose' object has no attribute 'angle'")
 expect('the programs of the lesson', 'All 5 checks passed', passes=True)
+
+# ---- every program that the lesson starts is there -----------------------------------------------------------------------
+for package, program in sorted(programs('4-4')):
+    if f'{package} {program}\n' not in sh(f'source ~/ros2_ws/install/setup.bash\nros2 pkg executables {package}'):
+        wrong.append(f'the lesson runs {package} {program}, which is not there')
 
 # ---- the desktop ------------------------------------------------------------------------------------------------------
 sh('start-desktop')
