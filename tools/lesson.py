@@ -17,8 +17,9 @@ def blocks(lesson):
 
 
 def programs(lesson):
-    """What the lesson starts with "ros2 run", in its code blocks and in its text: {(package, program)}"""
-    return set(re.findall(r'ros2 run (\w+) (\w+)', html.unescape(re.sub(r'<[^>]+>', '', page(lesson)))))
+    """What the lesson starts with "ros2 run", in its code blocks and in the code in its text: {(package, program)}"""
+    code = ' ; '.join(re.findall(r'<code[^>]*>(.*?)</code>', page(lesson), re.S))
+    return set(re.findall(r'ros2 run (\w+) (\w+)', html.unescape(re.sub(r'<[^>]+>', '', code))))
 
 
 def block_with(lesson, text):
