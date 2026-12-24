@@ -3,12 +3,12 @@
 FROM ros:lyrical-ros-base
 
 # turtlesim and rqt_graph: what lesson 4.4 starts.
-# tigervnc, novnc, openbox: a screen, the web page that shows it, and frames around the windows.
+# tigervnc, novnc, openbox, feh: a screen, the web page that shows it, frames around the windows, and the background.
 # openssh-server is only used by "gh codespace ssh".
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       ros-lyrical-turtlesim ros-lyrical-rqt-graph \
-      tigervnc-standalone-server novnc openbox \
+      tigervnc-standalone-server novnc openbox feh \
       sudo nano less procps bash-completion openssh-server \
  && rm -rf /var/lib/apt/lists/*
 
@@ -19,6 +19,7 @@ RUN (id ubuntu >/dev/null 2>&1 || useradd --create-home --shell /bin/bash --uid 
 
 # The page on port 6080: straight to the desktop, scaled to the window
 RUN mkdir -p /opt/desktop && cp -rL /usr/share/novnc/. /opt/desktop/
-COPY desktop/index.html /opt/desktop/index.html
+COPY desktop/index.html desktop/background.png /opt/desktop/
+COPY desktop/menu.xml /etc/xdg/openbox/menu.xml
 COPY desktop/start-desktop /usr/local/bin/start-desktop
 RUN chmod 755 /usr/local/bin/start-desktop

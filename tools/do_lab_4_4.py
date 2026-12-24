@@ -63,7 +63,7 @@ for name in ('draw_circle.py', 'pose_subscriber.py'):
     shutil.copy(LAB / 'code' / name, PROGRAMS / name)
 build = block_with('4-4', 'colcon build --symlink-install')
 sh(build)
-expect('built, but the two commands are not in setup.py', 'does not know the command draw_circle and pose_subscriber')
+expect('built, but the two commands are not in setup.py', 'does not know the commands draw_circle and pose_subscriber')
 setup = PACKAGE / 'setup.py'
 lines = ''.join('    ' + line for line in block_with('4-4', "'console_scripts': [").splitlines(True))
 text, n = re.subn(r'^    entry_points=\{.*?^    \},\n', lambda _: lines, setup.read_text(encoding='utf-8'), flags=re.S | re.M)
@@ -79,6 +79,7 @@ with_mistake('draw_circle.py', 'msg.linear.x = 2.0', 'msg.linear.x = 0.0', 'The 
 with_mistake('draw_circle.py', 'msg.angular.z = 1.0', 'msg.angular.z = 0.0', 'The turtle drives straight ahead')
 with_mistake('draw_circle.py', 'self.create_timer(0.5,', 'self.create_timer(2.5,', 'sends a command only every 2.5 seconds')
 with_mistake('pose_subscriber.py', "'/turtle1/pose'", "'/turtle1/position'", 'pose_subscriber does not print where the turtle is')
+with_mistake('pose_subscriber.py', 'msg.theta:.2f', 'msg.angle:.2f', "Its last line: AttributeError: 'Pose' object has no attribute 'angle'")
 expect('the programs of the lesson', 'All 5 checks passed', passes=True)
 
 # ---- the desktop ------------------------------------------------------------------------------------------------------

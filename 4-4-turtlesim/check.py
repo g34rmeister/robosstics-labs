@@ -66,6 +66,12 @@ def stop(p):
             continue
 
 
+def lines_of(log):
+    """What a program printed, without the lines in which "ros2 run" says how the program ended"""
+    log.seek(0)
+    return [line.strip() for line in log.read().splitlines() if line.strip() and not line.startswith('[ros2run]')]
+
+
 def listen(node, seconds, until=lambda: False):
     end = time.monotonic() + seconds
     while time.monotonic() < end and not until():
@@ -85,8 +91,8 @@ def check():
     listed = subprocess.run(['bash', '-c', f'source "{WORKSPACE}/install/setup.bash" && ros2 pkg executables {PACKAGE}'], capture_output=True, text=True).stdout
     missing = [name for name in ('draw_circle', 'pose_subscriber') if f'{PACKAGE} {name}\n' not in listed]
     if missing:
-        not_yet('ROS 2 does not know the command ' + ' and '.join(missing) + '.',
-                'Section 10: add it to entry_points in setup.py, then build again.')
+        not_yet(f'ROS 2 does not know the command{"s" if len(missing) > 1 else ""} ' + ' and '.join(missing) + '.',
+                'Section 10: the lines under entry_points in setup.py. Then build again.')
     ok('It is built, and ROS 2 knows draw_circle and pose_subscriber.')
 
     # A turtle for this check
@@ -106,10 +112,9 @@ def check():
         circle = start(f'ros2 run {PACKAGE} draw_circle', log)
         listen(node, 15, lambda: commands or circle.poll() is not None)
         if not commands:
-            log.seek(0)
-            said = [line for line in log.read().splitlines() if line.strip()]
+            said = lines_of(log)
             if circle.poll() is not None and said:
-                not_yet('draw_circle stopped with a mistake: ' + said[-1].strip(), 'Compare your file with section 08 of the lesson.')
+                not_yet('draw_circle stopped with a mistake: ' + said[-1], 'Compare your file with section 08 of the lesson.')
             not_yet('Nothing arrives on /turtle1/cmd_vel from draw_circle.', 'Section 08: look at the topic name in create_publisher, and at the timer.')
     log_path.unlink(missing_ok=True)
     del poses[:]
@@ -134,8 +139,7 @@ def check():
         reader = start(f'ros2 run {PACKAGE} pose_subscriber', log)
         listen(node, 6)
         stop(reader)
-        log.seek(0)
-        lines = [line for line in log.read().splitlines() if line.strip()]
+        lines = lines_of(log)
     log_path.unlink(missing_ok=True)
 
     def names_the_place(line):
@@ -143,7 +147,7 @@ def check():
         return any(abs(a - p.x) < 0.1 and abs(b - p.y) < 0.1 for a, b in zip(numbers, numbers[1:]) for p in poses)
 
     if not any(names_the_place(line) for line in lines):
-        last = lines[-1].strip() if lines else 'nothing'
+        last = lines[-1] if lines else 'nothing'
         not_yet('pose_subscriber does not print where the turtle is. Its last line: ' + last, 'Section 09: look at the topic name, the message type and the callback.')
     ok('pose_subscriber prints where the turtle is.')
     print('\nAll 5 checks passed. You built a ROS 2 package with two working nodes.\nNext: the "Try it" tasks at the end of the lesson.')

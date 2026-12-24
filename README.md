@@ -14,7 +14,7 @@ This is a trial with one lab. More may follow.
 
 You get a small Linux computer with ROS 2 at GitHub, with an editor, terminals and a desktop, all in browser tabs. You need a free GitHub account.
 
-- **The first start takes a few minutes,** because the computer is put together for you.
+- **The first start takes about three minutes,** because the computer is put together for you. After that it takes about one.
 - **It is free for 60 hours a month** ([GitHub's rules](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces)). Without a payment method in your account, it stops after that instead of costing money.
 - **Stop it when you are done,** at [github.com/codespaces](https://github.com/codespaces). Your files stay.
 
