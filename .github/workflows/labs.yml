@@ -1,0 +1,67 @@
+name: Labs
+
+# Does every lab the way its lesson says. Also once a week, because ROS 2, the image and the lessons change without this repository.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '20 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  labs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: The programs are the same as in the lessons
+        run: python3 tools/code_from_lessons.py --check
+
+      - name: Start the computer of the labs, as a Codespace does
+        run: |
+          npm install --global --no-fund --no-audit @devcontainers/cli@0.93.0
+          devcontainer up --workspace-folder .
+
+      - name: Do lab 4.4 as the lesson says, and make the usual mistakes
+        run: |
+          devcontainer exec --workspace-folder . sudo apt-get update -qq
+          devcontainer exec --workspace-folder . sudo apt-get install -y -qq --no-install-recommends imagemagick
+          devcontainer exec --workspace-folder . --remote-env SCREENSHOT=desktop.png python3 tools/do_lab_4_4.py
+
+      - name: Keep the picture of the desktop
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop
+          path: desktop.png
+          if-no-files-found: ignore
+
+  files:
+    # The files of each lab as one download, for readers with ROS 2 on their own computer
+    needs: labs
+    if: github.ref == 'refs/heads/main' && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Put the files on the release "files"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for lab in [0-9]*-*/; do
+            lab=${lab%/}
+            cp LICENSE "$lab/LICENSE"
+            zip -qr "$lab.zip" "$lab"
+          done
+          gh release view files >/dev/null 2>&1 || gh release create files --title "Files of the labs" --notes "One ZIP file per lab, made again whenever a lab changes. For readers with ROS 2 on their own computer."
+          gh release upload files [0-9]*-*.zip --clobber

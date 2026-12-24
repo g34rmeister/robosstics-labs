@@ -1,0 +1,28 @@
+{
+	"name": "robOSStics labs: ROS 2 Lyrical",
+	"build": { "dockerfile": "Dockerfile" },
+	"remoteUser": "ubuntu",
+
+	// DISPLAY: windows open on the desktop that port 6080 shows. LOCALHOST: ROS 2 nodes talk to nodes on this computer only.
+	"containerEnv": { "DISPLAY": ":1", "ROS_AUTOMATIC_DISCOVERY_RANGE": "LOCALHOST" },
+
+	// The smallest machine: 60 free hours a month for a personal GitHub account
+	"hostRequirements": { "cpus": 2 },
+
+	"forwardPorts": [6080],
+	"portsAttributes": { "6080": { "label": "Desktop", "onAutoForward": "openBrowserOnce" } },
+	"otherPortsAttributes": { "onAutoForward": "silent" },
+
+	"postCreateCommand": "bash .devcontainer/prepare-labs",
+	"postStartCommand": "start-desktop",
+
+	"customizations": {
+		"codespaces": { "openFiles": ["4-4-turtlesim/README.md"] },
+		"vscode": {
+			"settings": {
+				"workbench.editorAssociations": { "*.md": "vscode.markdown.preview.editor" },
+				"files.exclude": { "**/ros2_ws/build": true, "**/ros2_ws/log": true }
+			}
+		}
+	}
+}

@@ -1,0 +1,26 @@
+#!/bin/bash
+# Starts the small desktop of the lab: a screen (:1), a window manager, and the web page on port 6080 that shows the screen.
+# What runs already is left alone, so it is safe to run this again when the desktop does not answer.
+export DISPLAY=:1
+logs=${TMPDIR:-/tmp}
+
+in_background() {   # name, command ...: keeps running after this script and its terminal are gone
+	local name=$1; shift
+	setsid nohup "$@" >"$logs/desktop-$name.log" 2>&1 </dev/null &
+}
+
+if ! pgrep -x Xtigervnc >/dev/null; then
+	rm -f /tmp/.X1-lock /tmp/.X11-unix/X1
+	# No password: the screen answers this computer only (-localhost), and GitHub shows port 6080 to nobody but you.
+	in_background screen Xtigervnc :1 -geometry 1280x720 -depth 24 -localhost -SecurityTypes None -AlwaysShared -desktop "Desktop of the lab"
+	for _ in $(seq 50); do [ -S /tmp/.X11-unix/X1 ] && break; sleep 0.1; done
+fi
+pgrep -x openbox >/dev/null || in_background windows openbox
+pgrep -f 'websockify.*6080' >/dev/null || in_background page websockify --web /opt/desktop 6080 localhost:5901
+
+for _ in $(seq 50); do
+	(exec 3<>/dev/tcp/127.0.0.1/6080) 2>/dev/null && { echo "The desktop is ready. Open it from the Ports tab: port 6080, Desktop."; exit 0; }
+	sleep 0.2
+done
+echo "The desktop did not start. The files $logs/desktop-*.log say why." >&2
+exit 1
