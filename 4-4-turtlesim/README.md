@@ -1,44 +1,25 @@
 # Lab 4.4: Turtlesim
 
-This lab goes with [lesson 4.4 of robOSStics](https://g34rmeister.github.io/robotics-4-4.html). You drive a simulated robot, look at how its programs talk to each other, and write two programs of your own. Keep the lesson open beside the lab: it has every command and says why.
+[Lesson 4.4 of robOSStics](https://g34rmeister.github.io/robotics-4-4.html) is your guide: it has every step. This page helps when something is unclear.
 
-## In your browser (GitHub Codespaces)
+## In the browser lab
 
-ROS 2, turtlesim and the build tool are installed already, so you can skip lesson 4.3.
-
-- **Terminal:** below this text. The **+** at its top right opens another one, and ROS 2 is loaded in each.
-- **Desktop:** the turtle's window opens there, not here. It opens in a tab beside this one. If it does not, type `lab` in the terminal and open the link to the desktop.
-
-## Steps
-
-1. **Start the turtle** and look at it on the desktop. ([Section 02](https://g34rmeister.github.io/robotics-4-4.html#section-2))
-   ```bash
-   ros2 run turtlesim turtlesim_node
-   ```
-2. **Drive it** from a second terminal, with the arrow keys.
-   ```bash
-   ros2 run turtlesim turtle_teleop_key
-   ```
-3. **Look behind the window:** list nodes and topics, watch the messages, and send one yourself. ([Section 03](https://g34rmeister.github.io/robotics-4-4.html#section-3))
-4. **Add a second turtle** and drive it. ([Sections 04](https://g34rmeister.github.io/robotics-4-4.html#section-4) and [05](https://g34rmeister.github.io/robotics-4-4.html#section-5))
-5. **Write your package** with two programs, build it and run it. ([Sections 06](https://g34rmeister.github.io/robotics-4-4.html#section-6) to [10](https://g34rmeister.github.io/robotics-4-4.html#section-10)) Your workspace `~/ros2_ws` is the folder `4-4-turtlesim/ros2_ws` in the file list on the left. The programs are in the folder [`code`](code) too, if you would rather copy than type.
-6. **See your own graph,** while turtlesim and both programs run. Press the refresh button at the top left of the window.
-   ```bash
-   ros2 run rqt_graph rqt_graph
-   ```
-7. **Check your work:**
-   ```bash
-   cd ~/ros2_ws
-   python3 check.py
-   ```
-   It runs your two programs with a turtle of its own and says what works and what is missing.
+- **The addresses of the lab:** type `lab` in the terminal and press Enter.
+- **You do not see the turtle:** it is on the lab's desktop, a page of its own. `lab` shows the address.
+- **The desktop's page is gray, or it cannot connect:** type `lab` again, reload the page, and start turtlesim again.
+- **The turtle does not follow the arrow keys:** click into the terminal where `turtle_teleop_key` runs. The keys do not work in the turtle's window.
+- **A command does nothing:** another program still runs in that terminal. Press Ctrl+C to end it, or open another terminal with the **+** above it. The list at the right leads back to the others.
+- **Pasting does nothing:** in the terminal, press Ctrl+Shift+V (on a Mac: Cmd+V).
+- **`Package 'my_robot_controller' not found`:** type `source ~/ros2_ws/install/setup.bash` in this terminal. Each new terminal needs it.
+- **`ros2 node list` shows nothing:** run it again. The first time, it sometimes answers too early.
+- **The window of `rqt_graph` is empty:** press the refresh button at its top left.
+- **There is no terminal:** at the top left click ☰, then **Terminal**, then **New Terminal**.
+- **Where your files are:** in the gray folder `4-4-turtlesim/ros2_ws` in the list on the left. They exist only on this computer at GitHub. To keep one, right-click it and choose **Download**.
+- **Start over:** open a new terminal, type `rm -rf ~/ros2_ws/*`, then `lab`. This deletes your programs.
+- **Stop:** press Ctrl+C (also on a Mac) in every terminal, then stop the lab at [github.com/codespaces](https://github.com/codespaces). While a program prints in an open tab, the lab can run on for up to 12 hours.
+- **Finished?** Delete the codespace on the same page. A stopped one still uses your free storage. GitHub deletes it after 30 days without use.
+- **Your free hours are used up:** go on next month, or install ROS 2 on a computer of your own ([lesson 4.3](https://g34rmeister.github.io/robotics-4-3.html)).
 
 ## On your own computer
 
-You need ROS 2 Lyrical (lesson 4.3). Run `python3 check.py` in this folder instead of the last command.
-
-## When something does not work
-
-- **The desktop page is gray or does not answer:** run `start-desktop` in a terminal, then reload the page. Some browsers block it in the editor; the link from `lab` opens it in a tab of its own.
-- **`ros2: command not found`:** open a new terminal.
-- **Stop when you are done:** at [github.com/codespaces](https://github.com/codespaces), so that it uses none of your free hours. It also stops by itself after 30 minutes without you. You can go on there later; GitHub deletes it after 30 days without use.
+You need ROS 2 Lyrical on Linux, or in WSL on Windows ([lesson 4.3](https://g34rmeister.github.io/robotics-4-3.html)). Do the lesson, then run `python3 check.py` in this folder. It looks at your workspace `~/ros2_ws`. The programs of the lesson are in the folder [`code`](code), if you want to compare.
