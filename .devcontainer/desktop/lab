@@ -1,18 +1,28 @@
 #!/bin/bash
-# "lab": says where the steps, the desktop and the lesson are. The first terminal shows it by itself (see the Dockerfile).
+# "lab": where the desktop, the lesson, the check and the button to stop are. Then it repairs what is missing. Every new terminal shows
+# it too (see the file "terminal"). There the repairs run in the background, so that nobody waits for them.
 if [ -n "$CODESPACE_NAME" ]; then
 	desktop="https://$CODESPACE_NAME-6080.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
 else
 	desktop="http://localhost:6080"
 fi
+help=$(ls /workspaces/*/4-4-turtlesim/README.md 2>/dev/null | head -1)      # a click opens it in the editor
 b=$'\e[1m' n=$'\e[0m'
 cat <<END
-
-${b}robOSStics lab 4.4: turtlesim${n}
-  ${b}Steps${n}     4-4-turtlesim/README.md
+${b}robOSStics lab 4.4: Turtlesim${n}
+The turtle appears on the lab's desktop, a page of its own:
   ${b}Desktop${n}   $desktop
-  ${b}Lesson${n}    https://g34rmeister.github.io/robotics-4-4.html
-The turtle's window opens on the desktop. To open one of these, hold Ctrl
-(on a Mac: Cmd) and click it. Type ${b}lab${n} to see this again.
+  ${b}Lesson${n}    https://g34rmeister.github.io/robotics-4-4.html#section-2
+  ${b}Check${n}     python3 ~/ros2_ws/check.py
+  ${b}Help${n}      $help
+  ${b}Stop${n}      https://github.com/codespaces
+To open an address, hold Ctrl (on a Mac: Cmd) and click it.
+Type ${b}lab${n} to see this again.
 
 END
+
+repair() {
+	for p in /workspaces/*/.devcontainer/prepare-labs; do [ -f "$p" ] && bash "$p"; done
+	start-desktop
+}
+if [ "$1" = --new-terminal ]; then (repair >/dev/null 2>&1 &); else repair; fi

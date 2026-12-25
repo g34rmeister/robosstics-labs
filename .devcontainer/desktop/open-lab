@@ -1,5 +1,0 @@
-#!/bin/bash
-# Runs each time an editor connects. The desktop starts now and not earlier: the editor shows a port when it sees it open.
-start-desktop
-command -v code >/dev/null && code 4-4-turtlesim/README.md
-exit 0

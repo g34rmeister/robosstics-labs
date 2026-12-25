@@ -12,16 +12,16 @@ RUN apt-get update \
       sudo nano less procps bash-completion openssh-server \
  && rm -rf /var/lib/apt/lists/*
 
-# A normal user who may use sudo, as on a computer of your own. ROS 2 is loaded in every new terminal (lesson 4.3).
-# The first terminal after each start says where the steps and the desktop are.
+# A normal user who may use sudo, as on a computer of your own. Every new terminal reads the file "terminal": it loads ROS 2
+# (lesson 4.3) and says where the desktop is.
 RUN (id ubuntu >/dev/null 2>&1 || useradd --create-home --shell /bin/bash --uid 1000 ubuntu) \
  && echo 'ubuntu ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/ubuntu \
- && echo 'source /opt/ros/lyrical/setup.bash' >> /home/ubuntu/.bashrc \
- && echo 'if [ -t 1 ] && mkdir "/tmp/lab-shown-$(cat /proc/sys/kernel/random/boot_id)" 2>/dev/null; then lab; fi' >> /home/ubuntu/.bashrc
+ && echo 'source /usr/local/lib/lab-terminal' >> /home/ubuntu/.bashrc
 
 # The page on port 6080: straight to the desktop, scaled to the window
 RUN mkdir -p /opt/desktop && cp -rL /usr/share/novnc/. /opt/desktop/
 COPY desktop/index.html desktop/background.png /opt/desktop/
 COPY desktop/menu.xml /etc/xdg/openbox/menu.xml
-COPY desktop/start-desktop desktop/open-lab desktop/lab /usr/local/bin/
-RUN chmod 755 /usr/local/bin/start-desktop /usr/local/bin/open-lab /usr/local/bin/lab
+COPY desktop/terminal /usr/local/lib/lab-terminal
+COPY desktop/start-desktop desktop/lab /usr/local/bin/
+RUN chmod 755 /usr/local/bin/start-desktop /usr/local/bin/lab

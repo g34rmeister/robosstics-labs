@@ -1,0 +1,8 @@
+# Every new terminal of the lab reads this (the Dockerfile adds it to ~/.bashrc).
+source /opt/ros/lyrical/setup.bash
+
+# "code FILE" opens a file in the editor. ~/ros2_ws is a link, and for a file behind a link the editor asks whether it may be
+# malicious. So the editor gets the place where the file really is.
+code() { if [ $# = 1 ]; then command code "$(realpath -m -- "$1")"; else command code "$@"; fi; }
+
+if [ -t 1 ]; then lab --new-terminal; fi

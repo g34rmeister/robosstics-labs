@@ -9,19 +9,19 @@
 	// The smallest machine: 60 free hours a month for a personal GitHub account
 	"hostRequirements": { "cpus": 2 },
 
+	// Nothing opens by itself: the lesson and the terminal ("lab") show the way. The editor cannot show a private port, because
+	// GitHub's sign-in refuses to be framed, and the message about a new port would offer to make the desktop public.
 	"forwardPorts": [6080],
-	"portsAttributes": { "6080": { "label": "Desktop", "onAutoForward": "openPreview" } },
-	"otherPortsAttributes": { "onAutoForward": "silent" },
+	"portsAttributes": { "6080": { "label": "Desktop", "onAutoForward": "silent" } },
+	"otherPortsAttributes": { "onAutoForward": "ignore" },
 
 	"postCreateCommand": "bash .devcontainer/prepare-labs",
-	"postAttachCommand": "open-lab",
+	"postStartCommand": "start-desktop",
 
 	"customizations": {
-		"codespaces": { "openFiles": ["4-4-turtlesim/README.md"] },
 		"vscode": {
 			"settings": {
 				"workbench.editorAssociations": { "*.md": "vscode.markdown.preview.editor" },
-				"workbench.startupEditor": "readme",
 				"files.exclude": { "**/ros2_ws/build": true, "**/ros2_ws/log": true }
 			}
 		}

@@ -1,7 +1,8 @@
 #!/bin/bash
-# Runs once, when the Codespace is made. The lessons keep their workspace in ~/ros2_ws. Here that is a folder of the lab, so that
-# its files show up in the editor. The check lies in it too: python3 check.py
+# The lessons keep their workspace in ~/ros2_ws. Here that is a folder of the lab, so that its files show up in the editor. The check
+# lies in it too. Runs when the Codespace is made, and again with every "lab": it only adds what is missing.
 cd "$(dirname "$0")/.." || exit 1
-mkdir -p 4-4-turtlesim/ros2_ws
-ln -sfn "$PWD/4-4-turtlesim/ros2_ws" ~/ros2_ws
-ln -sf ../check.py 4-4-turtlesim/ros2_ws/check.py
+space=$PWD/4-4-turtlesim/ros2_ws
+mkdir -p "$space"
+[ -e ~/ros2_ws ] || ln -sfn "$space" ~/ros2_ws
+[ -e ~/ros2_ws/check.py ] || ln -sf "$PWD/4-4-turtlesim/check.py" ~/ros2_ws/check.py
